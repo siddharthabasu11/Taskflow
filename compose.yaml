@@ -3,7 +3,7 @@ x-backend: &backend
     context: .
   image: taskflow-backend:local
   environment:
-    DATABASE_URL: postgresql+psycopg2://taskflow:taskflow_dev@postgres:5432/taskflow
+    DATABASE_URL: postgresql+psycopg2://taskflow:${POSTGRES_PASSWORD:-taskflow_dev}@postgres:5432/taskflow
     REDIS_URL: redis://redis:6379/0
 
 services:
@@ -11,7 +11,7 @@ services:
     image: postgres:17
     environment:
       POSTGRES_USER: taskflow
-      POSTGRES_PASSWORD: taskflow_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-taskflow_dev}
       POSTGRES_DB: taskflow
     ports:
       - "127.0.0.1:5433:5432"
@@ -46,7 +46,7 @@ services:
   api:
     <<: *backend
     environment:
-      DATABASE_URL: postgresql+psycopg2://taskflow:taskflow_dev@postgres:5432/taskflow
+      DATABASE_URL: postgresql+psycopg2://taskflow:${POSTGRES_PASSWORD:-taskflow_dev}@postgres:5432/taskflow
       REDIS_URL: redis://redis:6379/0
       JWT_SECRET: ${JWT_SECRET:-}
     ports:
