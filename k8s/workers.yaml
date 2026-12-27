@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: taskflow
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+        - name: worker
+          image: taskflow-backend:local
+          imagePullPolicy: Never
+          command: ["python", "-m", "backend.worker"]
+          envFrom:
+            - configMapRef:
+                name: taskflow-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: taskflow-secrets
+                  key: DATABASE_URL
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recovery
+  namespace: taskflow
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: recovery
+  template:
+    metadata:
+      labels:
+        app: recovery
+    spec:
+      containers:
+        - name: recovery
+          image: taskflow-backend:local
+          imagePullPolicy: Never
+          command: ["python", "-m", "backend.recovery"]
+          envFrom:
+            - configMapRef:
+                name: taskflow-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: taskflow-secrets
+                  key: DATABASE_URL
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taskflow-config
+  namespace: taskflow
+data:
+  REDIS_URL: "redis://redis:6379/0"
+  POSTGRES_USER: "taskflow"
+  POSTGRES_DB: "taskflow"
