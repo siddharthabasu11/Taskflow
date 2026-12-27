@@ -1,4 +1,4 @@
-# TaskMesh
+# TaskFlow
 
 A distributed workflow orchestration engine supporting dependency-aware scheduling, concurrent task execution, priority queues, and automatic failure recovery.
 
@@ -47,8 +47,8 @@ Benchmark scripts and results are available in `benchmarks/`.
 ## Quickstart
 
 ```bash
-git clone https://github.com/siddharthabasu11/TaskMesh.git
-cd TaskMesh
+git clone https://github.com/siddharthabasu11/TaskFlow.git
+cd TaskFlow
 
 umask 077
 printf 'POSTGRES_PASSWORD=%s\nJWT_SECRET=%s\n' \
