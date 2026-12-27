@@ -1,0 +1,14 @@
+.git
+.venv
+.jwt_secret
+.env
+.env.*
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+logs
+pids
+node_modules
+frontend
+tests

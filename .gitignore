@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.DS_Store
+node_modules/
+dist/
+.coverage
+
+logs/
+pids/
+
+.jwt_secret
+
+.env.*
+!.env.example
